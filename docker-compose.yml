@@ -1,0 +1,49 @@
+version: "3.8"
+services:
+  ping:
+    build: ping
+    container_name: microsservicos_ping_1
+
+  calc:
+    build: calc
+    container_name: microsservicos_calc_1
+
+  soma:
+    build: soma
+    container_name: microsservicos_soma_1
+
+  sub:
+    build: sub
+    container_name: microsservicos_sub_1
+
+  mult1:
+    build: mult
+    container_name: microsservicos_mult1
+    ports:
+      - "5001:5000"
+
+  mult2:
+    build: mult
+    container_name: microsservicos_mult2
+    ports:
+      - "5002:5000"
+
+  mult3:
+    build: mult
+    container_name: microsservicos_mult3
+    ports:
+      - "5003:5000"
+
+  nginx:
+    build: nginx
+    container_name: nginx
+    ports:
+      - "8080:80"
+    depends_on:
+      - ping
+      - calc
+      - soma
+      - sub
+      - mult1
+      - mult2
+      - mult3
